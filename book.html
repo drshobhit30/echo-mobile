@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
-<!-- Echo Dental online booking page (book 3.3, 6 Dec 2026: a day the clinic's calendar blocks is shown greyed, "Appointment not available", instead of hidden; 3.2 the logo's words as real text (Kumbh Sans Light, each letter where the logo has it) and the tooth as its own picture, so it is sharp on every screen; 3.1 a bigger logo picture, still soft; 3.0: "quiet luxury" - the clinic's horizontal logo centred on white with one shine
+<!-- Echo Dental online booking page (book 3.4, 6 Dec 2026: the signature footer - tooth, name, address and hours, Call and Directions; 3.3 a day the clinic's calendar blocks is shown greyed, "Appointment not available", instead of hidden; 3.2 the logo's words as real text (Kumbh Sans Light, each letter where the logo has it) and the tooth as its own picture, so it is sharp on every screen; 3.1 a bigger logo picture, still soft; 3.0: "quiet luxury" - the clinic's horizontal logo centred on white with one shine
      of light across it on load, no photo, no boxes, English only, the logo's own brown #B38660 with black; 2.x photo / card / Hindi,
      1.x the first pages, all the same day). Built by tools/book/build_book.py from book-template.html: the logo and the font (Jost) are
      put inside this one file, so nothing else is fetched and it shows at once; only the open times come from echo-book.gs in the
@@ -81,9 +81,16 @@
   .det div span:last-child{ text-align:right; overflow-wrap:anywhere; }
   .done p{ font-size:.92rem; line-height:1.6; margin:16px 0 0; }
   .ghost{ width:100%; margin-top:22px; padding:14px; font-size:.78rem; letter-spacing:.24em; text-transform:uppercase; font-weight:500; border:1px solid var(--ink); border-radius:2px; background:transparent; color:var(--ink); cursor:pointer; font-family:inherit; }
-  /* footer */
-  .ft{ text-align:center; margin-top:46px; font-size:.74rem; line-height:1.8; }
-  .ft b{ display:block; color:var(--gold); font-size:.62rem; letter-spacing:.3em; font-weight:500; margin-bottom:8px; }
+  /* footer: the signature - the logo's tooth, the name, address and hours, Call and Directions (book 3.4, owner's option 2) */
+  .ft{ margin-top:56px; text-align:center; }
+  .ft .mk{ width:26px; height:36px; display:block; margin:0 auto 12px; }
+  .ft .nm{ font-size:.72rem; letter-spacing:.34em; text-indent:.34em; font-weight:500; color:var(--gold); line-height:1.9; }
+  .ft .nm span{ font-size:.58rem; letter-spacing:.38em; }
+  .ft p{ font-size:.8rem; line-height:1.8; margin:14px 0 0; }
+  .ft .lk{ display:flex; justify-content:center; align-items:center; gap:18px; margin-top:16px; }
+  .ft .lk a{ color:var(--ink); text-decoration:none; font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; font-weight:500; border-bottom:1px solid var(--gold); padding-bottom:3px; }
+  .ft .lk i{ width:4px; height:4px; background:var(--gold); transform:rotate(45deg); }
+  .ft .cp{ margin-top:22px; font-size:.62rem; letter-spacing:.2em; color:#9A9A9A; }
 </style>
 </head>
 <body>
@@ -102,7 +109,7 @@
   <p class="sr" id="tSub">Book an appointment · Jankipuram, Lucknow · times are Indian time</p>
   <div class="hd"><h2>Book your appointment</h2><div class="rl"></div><p>SPECIALITY DENTAL CARE</p></div>
   <div id="view"></div>
-  <div class="ft"><b>IMPLANTS · ROOT CANAL · SMILE DESIGN</b>Echo Dental Clinic and Implant Center<br>C-17, Sector D, Jankipuram, Lucknow 226021<br>Open 10:30 am – 8:30 pm · Thursday till 1:30 pm</div>
+  <div class="ft"><svg class="mk" viewBox="0 0 389 534" aria-hidden="true"><use href="#lgTooth"/></svg><div class="nm">ECHO DENTAL CLINIC<br><span>AND IMPLANT CENTER</span></div><p>C-17, Sector D, Jankipuram, Lucknow 226021<br>Daily 10:30 am – 8:30 pm · Thursday till 1:30 pm</p><div class="lk"><a href="tel:+919120811851" aria-label="Call the clinic, +91 91208 11851">Call</a><i></i><a href="https://www.google.com/maps/place/ECHO+Dental+Clinic,+Dr+Shobhit+Agarwal,+Dr.+Trapti+Agarwal/@26.9085701,80.9466583,17z" target="_blank" rel="noopener">Directions</a></div><div class="cp">© <span id="tYear">2026</span></div></div>
 </div>
 <script>
 const BOOK_API = 'https://script.google.com/macros/s/AKfycbwsThWnmO0luS2wCaRjar358SzHl2kqdW_xj2GGRFF-CW0htfH4_BQIYtuAZXeDe0BdEw/exec';   // echo-book.gs b1.0 in booking.echodentalclinic@gmail.com (6 Dec 2026)
@@ -214,6 +221,7 @@ function sizeUp(){
 }
 try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.logo animateTransform').forEach(a => a.remove()); }catch(e){}
 window.addEventListener('resize', sizeUp);
+try{ $('tYear').textContent = new Date().getFullYear(); }catch(e){}
 load(); paint();
 setInterval(() => { const a = document.activeElement; if(state !== 'done' && document.visibilityState === 'visible' && !(a && a.tagName === 'INPUT')) load(); }, 5 * 60 * 1000);
 </script>
