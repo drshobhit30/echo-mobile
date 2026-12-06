@@ -2,78 +2,135 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Book an appointment - Echo Dental Clinic</title>
-<meta name="description" content="Book an appointment at Echo Dental Clinic and Implant Center, Jankipuram, Lucknow.">
-<!-- Echo Dental online booking page (book 1.1, 6 Dec 2026; 1.0 the same day). Talks only to echo-book.gs in the clinic's own booking
-     Google account. No cookies, no tracking. The address below is filled in once the script is deployed. -->
+<meta name="description" content="Book an appointment at Echo Dental Clinic and Implant Center, Jankipuram, Lucknow. Speciality dental care.">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<!-- Echo Dental online booking page (book 2.0, 6 Dec 2026: the ivory-and-gold brand design, option A; 1.0-1.2 the same day).
+     One file, nothing else to fetch (no web fonts, no libraries, the logo drawn in the page), so it shows at once; only the open
+     times come from echo-book.gs in the clinic's own booking Google account. No cookies, no tracking. -->
 <style>
-  :root{ --brown:#6b4a2b; --brown2:#8a6a45; --cream:#faf6ef; --line:#e6dccb; --ink:#2b2118; --muted:#7a6b5a; --ok:#2e6b2e; --bad:#a32d2d; }
-  *{ box-sizing:border-box; }
-  body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif; background:var(--cream); color:var(--ink); }
-  .wrap{ max-width:520px; margin:0 auto; padding:16px 14px 28px; }
-  header{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px; }
-  h1{ font-size:1.15rem; margin:0; color:var(--brown); font-weight:600; }
-  .sub{ color:var(--muted); font-size:.85rem; margin:2px 0 14px; }
-  .lang{ display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex:none; }
-  .lang button{ border:0; background:#fff; padding:6px 10px; font-size:.85rem; color:var(--muted); cursor:pointer; }
-  .lang button.on{ background:var(--brown); color:#fff; }
-  .card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
-  .label{ font-size:.8rem; color:var(--muted); margin:0 0 8px; text-transform:none; }
-  .days{ display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; }
-  .day{ flex:none; width:58px; text-align:center; border:1px solid var(--line); border-radius:10px; padding:6px 0; background:#fff; cursor:pointer; color:var(--ink); }
-  .day small{ display:block; font-size:.72rem; color:var(--muted); }
-  .day b{ font-size:1.05rem; font-weight:600; }
-  .day.on{ border-color:var(--brown); background:var(--brown); color:#fff; } .day.on small{ color:#f1e6d6; }
-  .times{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px; }
-  .time{ border:1px solid var(--line); border-radius:8px; padding:8px 0; text-align:center; background:#fff; cursor:pointer; font-size:.9rem; color:var(--ink); }
-  .time.on{ border-color:var(--brown); background:var(--brown); color:#fff; }
-  label.f{ display:block; font-size:.8rem; color:var(--muted); margin:10px 0 4px; }
-  input[type=text], input[type=tel]{ width:100%; font-size:1rem; padding:10px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
-  .ph{ display:flex; gap:6px; } .ph span{ flex:none; padding:10px 8px; border:1px solid var(--line); border-radius:8px; background:var(--cream); }
-  .go{ width:100%; margin-top:14px; padding:12px; font-size:1rem; font-weight:600; border:0; border-radius:10px; background:var(--brown); color:#fff; cursor:pointer; }
-  .go[disabled]{ opacity:.6; }
-  .err{ color:var(--bad); font-size:.85rem; margin-top:8px; min-height:1em; }
-  .chosen{ font-weight:600; margin-bottom:2px; }
-  .done h2{ color:var(--ok); font-size:1.1rem; margin:0 0 8px; }
-  .code{ font-size:1.6rem; letter-spacing:4px; font-weight:700; margin:4px 0 10px; }
-  .ghost{ width:100%; margin-top:10px; padding:10px; font-size:.95rem; border:1px solid var(--brown2); border-radius:10px; background:#fff; color:var(--brown); cursor:pointer; }
-  .note{ color:var(--muted); font-size:.8rem; margin-top:6px; }
+  :root{ --gold:#AE7D37; --gold-d:#8A5F22; --gold-l:#E9DCC4; --ivory:#FBF8F2; --paper:#fff; --ink:#33291C; --muted:#7D6E58; --line:#EADFCB; --bad:#A3322D; --ok:#3F6B35; }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ background:var(--ivory); }
+  body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans Devanagari",sans-serif; color:var(--ink); -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:520px; margin:0 auto; padding:0 16px 110px; }   /* 110 px below Book: the website's floating buttons never sit on it */
+  .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  /* brand header */
+  .brand{ position:relative; text-align:center; padding:22px 0 18px; }
+  .brand:before{ content:""; position:absolute; inset:0 -16px; z-index:-1; opacity:.55;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' viewBox='0 0 160 120'%3E%3Cg fill='none' stroke='%23E9DCC4' stroke-width='.7'%3E%3Cpath d='M0 30 40 0 70 40 110 10 160 45M0 30 30 75 70 40 100 85 110 10M30 75 0 120M30 75 60 120 100 85 140 120M100 85 160 45M70 40 40 0'/%3E%3C/g%3E%3C/svg%3E") center top/160px 120px;
+    -webkit-mask:linear-gradient(#000,transparent); mask:linear-gradient(#000,transparent); }
+  .lang{ position:absolute; top:14px; right:0; display:flex; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--paper); }
+  .lang button{ border:0; background:transparent; padding:5px 11px; font-size:.78rem; color:var(--muted); cursor:pointer; font-family:inherit; }
+  .lang button.on{ background:var(--gold-d); color:#fff; }
+  .mark{ display:block; width:64px; height:64px; margin:0 auto 10px; }
+  .word{ font-weight:300; font-size:1.9rem; letter-spacing:.32em; text-indent:.32em; color:var(--gold); line-height:1; }
+  .word2{ font-weight:400; font-size:.82rem; letter-spacing:.26em; text-indent:.26em; color:var(--gold); margin-top:7px; }
+  .rule{ width:150px; height:1px; background:var(--gold); opacity:.55; margin:9px auto 7px; }
+  .tag{ font-size:.66rem; letter-spacing:.3em; text-indent:.3em; color:var(--muted); }
+  .head{ font-family:Georgia,"Times New Roman","Noto Serif Devanagari",serif; font-size:1.45rem; font-weight:400; text-align:center; margin:16px 0 4px; color:var(--ink); }
+  .sub{ color:var(--muted); font-size:.82rem; text-align:center; margin:0 0 16px; }
+  /* steps */
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
+  .step{ display:flex; align-items:baseline; gap:8px; font-size:.7rem; letter-spacing:.2em; color:var(--gold-d); text-transform:uppercase; margin:0 0 10px; }
+  .step i{ font-style:normal; font-family:Georgia,serif; font-size:.95rem; letter-spacing:0; color:var(--gold); }
+  .step + .step, .times + .step, .empty + .step{ margin-top:18px; }
+  .step b{ font-weight:500; letter-spacing:0; text-transform:none; color:var(--ink); font-size:.82rem; }
+  .days{ display:flex; gap:8px; overflow-x:auto; padding:2px 2px 6px; margin:0 -2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
+  .days::-webkit-scrollbar{ display:none; }
+  .day{ flex:none; width:60px; text-align:center; border:1px solid var(--line); border-radius:12px; padding:8px 0 7px; background:var(--paper); cursor:pointer; color:var(--ink); font-family:inherit; scroll-snap-align:start; transition:background .15s,border-color .15s; }
+  .day small{ display:block; font-size:.68rem; color:var(--muted); }
+  .day b{ display:block; font-size:1.2rem; font-weight:400; font-family:Georgia,serif; margin:2px 0; }
+  .day.on{ border-color:var(--gold-d); background:var(--gold-d); color:#fff; } .day.on small{ color:#F3E7D2; }
+  .times{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .time{ border:1px solid var(--line); border-radius:22px; padding:9px 0; text-align:center; background:var(--paper); cursor:pointer; font-size:.88rem; color:var(--ink); font-family:inherit; transition:background .15s,border-color .15s; }
+  .time.on{ border-color:var(--gold-d); background:var(--gold-d); color:#fff; }
+  .day:focus-visible,.time:focus-visible,.go:focus-visible,.ghost:focus-visible,.lang button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  label.f{ display:block; font-size:.78rem; color:var(--muted); margin:12px 0 5px; }
+  input[type=text], input[type=tel]{ width:100%; font-size:1rem; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#FDFBF7; color:var(--ink); font-family:inherit; outline:none; transition:border-color .15s, box-shadow .15s; }
+  input:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(174,125,55,.15); background:#fff; }
+  input::placeholder{ color:#B5A68D; }
+  .ph{ display:flex; gap:6px; } .ph span{ flex:none; padding:11px 10px; border:1px solid var(--line); border-radius:10px; background:var(--ivory); color:var(--muted); }
+  .go{ width:100%; margin-top:16px; padding:14px; font-size:.92rem; letter-spacing:.2em; text-transform:uppercase; font-weight:500; border:0; border-radius:12px; background:var(--gold-d); color:#fff; cursor:pointer; font-family:inherit; }
+  .go:active{ transform:scale(.99); }
+  .go[disabled]{ opacity:.65; }
+  .err{ color:var(--bad); font-size:.84rem; margin-top:9px; min-height:1em; text-align:center; }
+  .empty{ color:var(--muted); font-size:.9rem; padding:6px 0; }
   .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .empty{ color:var(--muted); font-size:.9rem; padding:8px 0; }
+  /* loading shimmer: the page is never blank while the times come */
+  .sk{ border-radius:12px; background:linear-gradient(90deg,#F4EDE1 0,#FBF7F0 50%,#F4EDE1 100%); background-size:200% 100%; animation:sh 1.2s linear infinite; }
+  @keyframes sh{ to{ background-position:-200% 0; } }
+  /* done */
+  .done{ text-align:center; padding:26px 18px 20px; }
+  .tick{ width:58px; height:58px; margin:0 auto 12px; display:block; }
+  .done h2{ font-family:Georgia,serif; font-weight:400; font-size:1.5rem; margin:0 0 12px; color:var(--ink); }
+  .chosen{ font-size:1.05rem; font-weight:500; }
+  .when{ color:var(--gold-d); margin-top:3px; }
+  .codebox{ margin:18px auto 6px; padding:12px 0 10px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); max-width:260px; }
+  .codebox small{ display:block; font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
+  .code{ font-family:Georgia,serif; font-size:2.1rem; letter-spacing:.3em; text-indent:.3em; color:var(--gold-d); margin-top:4px; }
+  .note{ color:var(--muted); font-size:.82rem; margin-top:10px; line-height:1.5; }
+  .ghost{ width:100%; margin-top:16px; padding:12px; font-size:.92rem; border:1px solid var(--gold); border-radius:12px; background:transparent; color:var(--gold-d); cursor:pointer; font-family:inherit; }
+  /* Hindi: wide letter-spacing breaks Devanagari letters apart */
+  html[lang=hi] .step, html[lang=hi] .codebox small, html[lang=hi] .care, html[lang=hi] .go{ letter-spacing:0; text-transform:none; }
+  html[lang=hi] .step{ font-size:.82rem; } html[lang=hi] .care{ font-size:.8rem; } html[lang=hi] .go{ font-size:1rem; }
+  /* footer */
+  .care{ text-align:center; font-size:.72rem; letter-spacing:.14em; color:var(--gold-d); margin:20px 0 6px; }
+  .foot{ text-align:center; font-size:.76rem; color:var(--muted); line-height:1.6; }
+  .foot .rule{ width:40px; margin:12px auto; }
 </style>
 </head>
 <body>
 <div class="wrap" id="app">
-  <header>
-    <h1 id="tTitle">Echo Dental Clinic</h1>
+  <header class="brand">
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="lEn" onclick="setLang('en')">English</button>
+      <button type="button" id="lEn" onclick="setLang('en')">EN</button>
       <button type="button" id="lHi" onclick="setLang('hi')">हिंदी</button>
     </div>
+    <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Echo Dental Clinic">
+      <defs><clipPath id="tc"><path d="M50 19C44 13 36 10 29 12 19 15 15 25 16 36 17 47 22 55 24 66 26 78 29 91 36 91 42 91 43 80 45 70 46 64 48 61 50 61 52 61 54 64 55 70 57 80 58 91 64 91 71 91 74 78 76 66 78 55 83 47 84 36 85 25 81 15 71 12 64 10 56 13 50 19Z"/></clipPath></defs>
+      <path fill="#AE7D37" d="M50 19C44 13 36 10 29 12 19 15 15 25 16 36 17 47 22 55 24 66 26 78 29 91 36 91 42 91 43 80 45 70 46 64 48 61 50 61 52 61 54 64 55 70 57 80 58 91 64 91 71 91 74 78 76 66 78 55 83 47 84 36 85 25 81 15 71 12 64 10 56 13 50 19Z"/>
+      <g clip-path="url(#tc)" fill="none" stroke="#F6EBD8" stroke-width=".7" stroke-opacity=".85">
+        <path d="M14 22 36 30 29 11M36 30 50 19 62 33 71 11M62 33 86 26M14 48 36 30M62 33 86 60M20 70 40 56 33 92M40 56 58 66 64 92M58 66 80 72M40 56 50 61"/>
+      </g>
+      <path d="M15 50 37 30 52 45 60 37 85 54" fill="none" stroke="#FBF8F2" stroke-width="3.2" stroke-linejoin="miter"/>
+    </svg>
+    <div class="word">ECHO</div>
+    <div class="word2">DENTAL CLINIC</div>
+    <div class="rule"></div>
+    <div class="tag">SPECIALITY DENTAL CARE</div>
   </header>
+  <h1 class="sr" id="tTitle">Echo Dental Clinic</h1>
+  <div class="head" id="tHead"></div>
   <div class="sub" id="tSub"></div>
-  <div id="view"><div class="empty" id="tLoading"></div></div>
+  <div id="view"><div class="card"><div class="sk" style="height:62px"></div><div class="sk" style="height:40px;margin-top:14px"></div></div></div>
+  <div class="care" id="tCare"></div>
+  <div class="foot"><div class="rule" style="background:var(--gold);height:1px;opacity:.5"></div>Echo Dental Clinic and Implant Center<br>C-17, Sector D, Jankipuram, Lucknow 226021<br><span id="tHours"></span></div>
 </div>
 <script>
 const BOOK_API = 'https://script.google.com/macros/s/AKfycbwsThWnmO0luS2wCaRjar358SzHl2kqdW_xj2GGRFF-CW0htfH4_BQIYtuAZXeDe0BdEw/exec';   // echo-book.gs b1.0 in booking.echodentalclinic@gmail.com (6 Dec 2026)
 const T = {
-  en: { title: 'Echo Dental Clinic', sub: 'Book an appointment · Jankipuram, Lucknow · times are Indian time', loading: 'Loading the times…',
+  en: { title: 'Echo Dental Clinic', head: 'Reserve your visit', sub: 'Jankipuram, Lucknow · times are Indian time', loading: 'Loading the times…',
+    care: 'IMPLANTS · ROOT CANAL · SMILE DESIGN', hours: 'Open 10:30 am – 8:30 pm · Thursday till 1:30 pm',
     soon: 'Online booking opens soon. Please message us on WhatsApp.', down: 'The times could not be loaded. Please try again in a minute, or message us on WhatsApp.',
     day: 'Choose a day', time: 'Choose a time', none: 'No times left on this day - choose another day.', you: 'Your details', name: 'Full name of the patient',
     phone: 'WhatsApp number', why: 'What is it for? (optional)', whyPh: 'For example: tooth pain, cleaning, implant', book: 'Book', booking: 'Booking…',
     change: 'Change', booked: 'Booked', codeL: 'Booking code', conf: 'You will get a confirmation on WhatsApp. Show this code at the clinic.',
-    another: 'Book another person', again: 'Book again',
+    another: 'Book another person', again: 'Book again', thanks: 'We look forward to seeing you.',
     e: { name: 'Please type the patient’s full name.', phone: 'Please type a 10-digit mobile number.', time: 'That time was just taken or has passed - please choose another.',
       many: 'This number already has 4 bookings ahead. Please call or message us for more.', full: 'Online booking is full for today. Please message us on WhatsApp.',
       busy: 'Too many people are booking right now - please try again in a minute.', net: 'Could not book - check your internet and try again.', pick: 'Please choose a day and a time.' },
     wd: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], mo: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], am: 'am', pm: 'pm', today: 'Today', tomorrow: 'Tomorrow' },
-  hi: { title: 'इको डेंटल क्लिनिक', sub: 'अपॉइंटमेंट बुक करें · जानकीपुरम, लखनऊ · समय भारतीय समय में है', loading: 'समय लोड हो रहे हैं…',
+  hi: { title: 'इको डेंटल क्लिनिक', head: 'अपना अपॉइंटमेंट बुक करें', sub: 'जानकीपुरम, लखनऊ · समय भारतीय समय में है', loading: 'समय लोड हो रहे हैं…',
+    care: 'इम्प्लांट · रूट कैनाल · स्माइल डिज़ाइन', hours: 'सुबह 10:30 – रात 8:30 · गुरुवार दोपहर 1:30 तक',
     soon: 'ऑनलाइन बुकिंग जल्द शुरू होगी। कृपया हमें WhatsApp पर संदेश भेजें।', down: 'समय लोड नहीं हो सके। कृपया एक मिनट बाद फिर कोशिश करें, या WhatsApp पर संदेश भेजें।',
     day: 'दिन चुनें', time: 'समय चुनें', none: 'इस दिन कोई समय खाली नहीं है - दूसरा दिन चुनें।', you: 'आपकी जानकारी', name: 'मरीज़ का पूरा नाम',
     phone: 'WhatsApp नंबर', why: 'किस लिए? (वैकल्पिक)', whyPh: 'जैसे: दाँत में दर्द, सफ़ाई, इम्प्लांट', book: 'बुक करें', booking: 'बुक हो रहा है…',
     change: 'बदलें', booked: 'बुक हो गया', codeL: 'बुकिंग कोड', conf: 'आपको WhatsApp पर पुष्टि मिलेगी। क्लिनिक में यह कोड दिखाएँ।',
-    another: 'किसी और के लिए बुक करें', again: 'फिर से बुक करें',
+    another: 'किसी और के लिए बुक करें', again: 'फिर से बुक करें', thanks: 'आपसे मिलने की प्रतीक्षा रहेगी।',
     e: { name: 'कृपया मरीज़ का पूरा नाम लिखें।', phone: 'कृपया 10 अंकों का मोबाइल नंबर लिखें।', time: 'यह समय अभी भर गया या निकल गया - कृपया दूसरा समय चुनें।',
       many: 'इस नंबर पर पहले से 4 बुकिंग हैं। और के लिए कृपया कॉल या संदेश करें।', full: 'आज की ऑनलाइन बुकिंग भर गई है। कृपया WhatsApp पर संदेश भेजें।',
       busy: 'अभी बहुत लोग बुक कर रहे हैं - कृपया एक मिनट बाद कोशिश करें।', net: 'बुक नहीं हो सका - इंटरनेट देखें और फिर कोशिश करें।', pick: 'कृपया दिन और समय चुनें।' },
@@ -83,6 +140,7 @@ let lang = 'en', days = [], pickDay = '', pickTime = '', state = 'pick', last = 
 try{ const l = localStorage.getItem('echoBookLang'); if(l === 'hi' || l === 'en') lang = l; else if(/^hi/i.test(navigator.language || '')) lang = 'hi'; }catch(e){}
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tx = () => T[lang];
+const $ = (id) => document.getElementById(id);
 function setLang(l){ lang = l; try{ localStorage.setItem('echoBookLang', l); }catch(e){} paint(); }
 function dParts(iso){ const [y, m, d] = iso.split('-').map(Number); const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return { y, m, d, wd }; }
 function istToday(){ const n = new Date(Date.now() + 330 * 60000); return n.toISOString().slice(0, 10); }
@@ -91,6 +149,7 @@ function dayWord(iso){ const p = dParts(iso), L = tx(); return iso === istToday(
 function dayLong(iso){ const p = dParts(iso), L = tx(); return L.wd[p.wd] + ' ' + p.d + ' ' + L.mo[p.m - 1]; }
 function clock(t){ const [h, m] = t.split(':').map(Number), L = tx(); const h12 = ((h + 11) % 12) + 1, mm = String(m).padStart(2, '0');
   return lang === 'hi' ? (h < 12 ? 'सुबह' : h < 17 ? 'दोपहर' : 'शाम') + ' ' + h12 + ':' + mm : h12 + ':' + mm + ' ' + (h < 12 ? L.am : L.pm); }
+const TICK = '<svg class="tick" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="none" stroke="#AE7D37" stroke-width="1.4"/><path d="M19 31l7 7 15-16" fill="none" stroke="#8A5F22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 async function load(){
   if(!BOOK_API){ loadErr = 'soon'; paint(); return; }
   try{
@@ -106,41 +165,43 @@ async function load(){
 function paint(){
   const L = tx();
   document.documentElement.lang = lang;
-  document.getElementById('tTitle').textContent = L.title;
-  document.getElementById('tSub').textContent = L.sub;
-  document.getElementById('lEn').className = lang === 'en' ? 'on' : '';
-  document.getElementById('lHi').className = lang === 'hi' ? 'on' : '';
-  const v = document.getElementById('view');
-  if(loadErr){ v.innerHTML = '<div class="card empty">' + esc(L[loadErr]) + '</div>'; return sizeUp(); }
+  $('tTitle').textContent = L.title; $('tHead').textContent = L.head; $('tSub').textContent = L.sub;
+  $('tCare').textContent = L.care; $('tHours').textContent = L.hours;
+  $('lEn').className = lang === 'en' ? 'on' : ''; $('lHi').className = lang === 'hi' ? 'on' : '';
+  const v = $('view');
+  if(loadErr){ v.innerHTML = '<div class="card empty" style="text-align:center">' + esc(L[loadErr]) + '</div>'; return sizeUp(); }
   if(state === 'done' && last){
-    v.innerHTML = '<div class="card done"><h2>✓ ' + esc(L.booked) + '</h2><div class="chosen">' + esc(last.name) + '</div><div>' + esc(dayLong(last.date)) + ', ' + esc(clock(last.time)) + '</div>'
-      + '<div class="note">Echo Dental Clinic and Implant Center, Jankipuram, Lucknow</div>'
-      + '<div class="label" style="margin-top:12px;">' + esc(L.codeL) + '</div><div class="code">' + esc(last.code) + '</div><div class="note">' + esc(L.conf) + '</div>'
+    $('tHead').textContent = ''; $('tSub').textContent = '';
+    v.innerHTML = '<div class="card done">' + TICK + '<h2>' + esc(L.booked) + '</h2><div class="chosen">' + esc(last.name) + '</div><div class="when">' + esc(dayLong(last.date)) + ' · ' + esc(clock(last.time)) + '</div>'
+      + '<div class="codebox"><small>' + esc(L.codeL) + '</small><div class="code">' + esc(last.code) + '</div></div>'
+      + '<div class="note">' + esc(L.conf) + '<br>' + esc(L.thanks) + '</div>'
       + '<button type="button" class="ghost" onclick="another()">' + esc(L.another) + '</button></div>';
     return sizeUp();
   }
-  if(!days.length){ v.innerHTML = '<div class="card empty">' + esc(L.loading) + '</div>'; return sizeUp(); }
+  if(!days.length){ v.innerHTML = '<div class="card" aria-label="' + esc(L.loading) + '"><div class="step"><i>01</i>' + esc(L.day) + '</div><div class="sk" style="height:62px"></div><div class="step" style="margin-top:18px"><i>02</i>' + esc(L.time) + '</div><div class="sk" style="height:40px"></div></div>'; return sizeUp(); }
   const day = days.find(d => d.date === pickDay) || { times: [] };
-  const nm = (document.getElementById('fName') || {}).value || '', ph = (document.getElementById('fPhone') || {}).value || keepPhone, wy = (document.getElementById('fWhy') || {}).value || '';
-  v.innerHTML = '<div class="card"><div class="label">' + esc(L.day) + '</div><div class="days">'
+  const nm = ($('fName') || {}).value || '', ph = ($('fPhone') || {}).value || keepPhone, wy = ($('fWhy') || {}).value || '';
+  v.innerHTML = '<div class="card"><div class="step"><i>01</i>' + esc(L.day) + '</div><div class="days" id="dayRow">'
     + days.map(d => { const p = dParts(d.date); return '<button type="button" class="day' + (d.date === pickDay ? ' on' : '') + '" onclick="chooseDay(\'' + d.date + '\')"><small>' + esc(dayWord(d.date)) + '</small><b>' + p.d + '</b><small>' + esc(L.mo[p.m - 1]) + '</small></button>'; }).join('')
-    + '</div><div class="label" style="margin-top:12px;">' + esc(L.time) + '</div>'
+    + '</div><div class="step" style="margin-top:18px"><i>02</i>' + esc(L.time) + '</div>'
     + (day.times.length ? '<div class="times">' + day.times.map(t => '<button type="button" class="time' + (t === pickTime ? ' on' : '') + '" onclick="chooseTime(\'' + t + '\')">' + esc(clock(t)) + '</button>').join('') + '</div>' : '<div class="empty">' + esc(L.none) + '</div>')
     + '</div>'
-    + '<div class="card"><div class="label">' + esc(L.you) + (pickDay && pickTime ? ' · <b>' + esc(dayLong(pickDay)) + ', ' + esc(clock(pickTime)) + '</b>' : '') + '</div>'
-    + '<label class="f" for="fName">' + esc(L.name) + '</label><input type="text" id="fName" autocomplete="name" maxlength="60" value="' + esc(nm) + '">'
+    + '<div class="card"><div class="step"><i>03</i>' + esc(L.you) + (pickDay && pickTime ? ' · <b>' + esc(dayLong(pickDay)) + ', ' + esc(clock(pickTime)) + '</b>' : '') + '</div>'
+    + '<label class="f" for="fName" style="margin-top:0">' + esc(L.name) + '</label><input type="text" id="fName" autocomplete="name" maxlength="60" value="' + esc(nm) + '">'
     + '<label class="f" for="fPhone">' + esc(L.phone) + '</label><div class="ph"><span>+91</span><input type="tel" id="fPhone" inputmode="tel" autocomplete="tel" maxlength="16" value="' + esc(ph) + '"></div>'
     + '<label class="f" for="fWhy">' + esc(L.why) + '</label><input type="text" id="fWhy" maxlength="120" placeholder="' + esc(L.whyPh) + '" value="' + esc(wy) + '">'
     + '<div class="hp" aria-hidden="true"><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>'
     + '<button type="button" class="go" id="goBtn" onclick="book()">' + esc(L.book) + '</button><div class="err" id="err"></div></div>';
+  const on = document.querySelector('.day.on'), row = $('dayRow');
+  if(on && row) row.scrollLeft = Math.max(0, on.offsetLeft - row.offsetLeft - 8);
   sizeUp();
 }
-function chooseDay(d){ pickDay = d; pickTime = ''; paint(); }
-function chooseTime(t){ pickTime = t; paint(); const n = document.getElementById('fName'); if(n && !n.value) n.focus(); }
+function chooseDay(d){ pickDay = d; pickTime = ''; const row = $('dayRow'), x = row ? row.scrollLeft : 0; paint(); const r2 = $('dayRow'); if(r2) r2.scrollLeft = x; }
+function chooseTime(t){ pickTime = t; const row = $('dayRow'), x = row ? row.scrollLeft : 0; paint(); const r2 = $('dayRow'); if(r2) r2.scrollLeft = x; const n = $('fName'); if(n && !n.value) n.focus(); }
 function another(){ keepPhone = last ? last.phoneTyped : ''; state = 'pick'; last = null; pickTime = ''; load(); }
 async function book(){
-  const L = tx(), err = document.getElementById('err'), btn = document.getElementById('goBtn');
-  const name = document.getElementById('fName').value.trim(), phone = document.getElementById('fPhone').value.trim(), why = document.getElementById('fWhy').value.trim();
+  const L = tx(), err = $('err'), btn = $('goBtn');
+  const name = $('fName').value.trim(), phone = $('fPhone').value.trim(), why = $('fWhy').value.trim();
   if(!pickDay || !pickTime){ err.textContent = L.e.pick; return; }
   if(name.length < 2){ err.textContent = L.e.name; return; }
   const d = phone.replace(/\D/g, '');
@@ -148,7 +209,7 @@ async function book(){
   btn.disabled = true; btn.textContent = L.booking; err.textContent = '';
   try{
     const r = await fetch(BOOK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ a: 'book', date: pickDay, time: pickTime, name, phone, why, lang, website: document.getElementById('fWeb').value }) });
+      body: JSON.stringify({ a: 'book', date: pickDay, time: pickTime, name, phone, why, lang, website: $('fWeb').value }) });
     const o = await r.json();
     if(o && o.ok){ last = { name, date: pickDay, time: pickTime, code: o.code, phoneTyped: phone }; state = 'done'; paint(); window.scrollTo(0, 0); return; }
     const k = (o && o.error) || 'net';
@@ -156,22 +217,20 @@ async function book(){
     if(k === 'time') load();
   }catch(e){ btn.disabled = false; btn.textContent = L.book; err.textContent = L.e.net; }
 }
-/* Inside the clinic website (an iframe): tell the page how tall to be. */
-/* book 1.1 (owner 6 Dec: "when the scroll to the footer it auto scrolls up"): the height is the page's own content, sent only
-   when it changes. 1.0 sent the whole document's height, which is never less than the frame itself - so every resize made
-   the frame 24 px taller, the website grew without end and kept jumping under the reader. */
+/* Inside the clinic website (an iframe): tell the page how tall to be - the page's own content, sent only when it changes
+   (book 1.1: sending the whole document's height made the website grow without end and jump under the reader). */
 let sizeLast = 0;
 function sizeUp(){
   try{
     if(window.parent === window) return;
-    const h = Math.ceil(document.getElementById('app').getBoundingClientRect().height);
+    const h = Math.ceil($('app').getBoundingClientRect().height);
     if(!h || Math.abs(h - sizeLast) < 2) return;
     sizeLast = h;
     window.parent.postMessage({ echoBookHeight: h }, '*');
   }catch(e){}
 }
 window.addEventListener('resize', sizeUp);
-paint(); load();
+load(); paint();
 setInterval(() => { const a = document.activeElement; if(state !== 'done' && document.visibilityState === 'visible' && !(a && a.tagName === 'INPUT')) load(); }, 5 * 60 * 1000);
 </script>
 </body>
