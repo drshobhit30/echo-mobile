@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an appointment - Echo Dental Clinic</title>
 <meta name="description" content="Book an appointment at Echo Dental Clinic and Implant Center, Jankipuram, Lucknow.">
-<!-- Echo Dental online booking page (book 1.0, 6 Dec 2026). Talks only to echo-book.gs in the clinic's own booking
+<!-- Echo Dental online booking page (book 1.1, 6 Dec 2026; 1.0 the same day). Talks only to echo-book.gs in the clinic's own booking
      Google account. No cookies, no tracking. The address below is filled in once the script is deployed. -->
 <style>
   :root{ --brown:#6b4a2b; --brown2:#8a6a45; --cream:#faf6ef; --line:#e6dccb; --ink:#2b2118; --muted:#7a6b5a; --ok:#2e6b2e; --bad:#a32d2d; }
@@ -157,7 +157,19 @@ async function book(){
   }catch(e){ btn.disabled = false; btn.textContent = L.book; err.textContent = L.e.net; }
 }
 /* Inside the clinic website (an iframe): tell the page how tall to be. */
-function sizeUp(){ try{ if(window.parent !== window) window.parent.postMessage({ echoBookHeight: document.documentElement.scrollHeight }, '*'); }catch(e){} }
+/* book 1.1 (owner 6 Dec: "when the scroll to the footer it auto scrolls up"): the height is the page's own content, sent only
+   when it changes. 1.0 sent the whole document's height, which is never less than the frame itself - so every resize made
+   the frame 24 px taller, the website grew without end and kept jumping under the reader. */
+let sizeLast = 0;
+function sizeUp(){
+  try{
+    if(window.parent === window) return;
+    const h = Math.ceil(document.getElementById('app').getBoundingClientRect().height);
+    if(!h || Math.abs(h - sizeLast) < 2) return;
+    sizeLast = h;
+    window.parent.postMessage({ echoBookHeight: h }, '*');
+  }catch(e){}
+}
 window.addEventListener('resize', sizeUp);
 paint(); load();
 setInterval(() => { const a = document.activeElement; if(state !== 'done' && document.visibilityState === 'visible' && !(a && a.tagName === 'INPUT')) load(); }, 5 * 60 * 1000);
