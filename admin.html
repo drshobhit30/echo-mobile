@@ -671,6 +671,7 @@ body{ background:#FDFAF4 !important; }
   background:#F7E9BF; border:1px solid #E3CE96; border-radius:4px; padding:1px 5px;
   margin-left:6px; vertical-align:2px; }
 .ka-came{ font-size:0.82rem; font-weight:800; color:#3B6D11; margin-left:5px; }
+.ka-name .ka-online{ font-size:0.58rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#fff; background:#B38660; border-radius:4px; padding:1px 5px; margin-left:6px; vertical-align:2px; white-space:nowrap; }   /* 5.39: an online booking */
 .ka-card.is-rough .ka-band{ background:repeating-linear-gradient(180deg,
   var(--kdk,#B4B2A9) 0 5px, transparent 5px 10px); }
 /* drawer 2: the printed slip */
@@ -2197,7 +2198,7 @@ function rowsFor(day){
     else status = 'booked';
     rows.push({ kind: 'appt', id: a.id, visitId: v ? v.id : '', patientId: a.patientId || '', name: a.patientId ? (nameOf(a.patientId) || ('ID ' + a.patientId)) : (a.newName || (a.rough ? 'no name yet' : 'New patient')),
       mins: t, len: Number(a.mins) || 15, doctor: a.doctor || '', reason: (v && v.cameFor) || a.cameFor || a.note || '',
-      status, struck: status === 'noshow' || !!(a.changePending && a.changePending.kind === 'cancel'), rough: !!a.rough, bookedAt: a.createdAt || '', chair: v && v.chair,
+      status, struck: status === 'noshow' || !!(a.changePending && a.changePending.kind === 'cancel'), rough: !!a.rough, online: !!a.online, bookedAt: a.createdAt || '', chair: v && v.chair,   // 5.39: online
       chg: a.changePending || null, fileDate: (a.changePending && a.changePending.kind === 'move' && a.changePending.fromDate) || day, time: a.time || '',   // 5.25
       /* NOT YET AT THE DESK (4.23). The relay hands these over from the
          booking inbox when the reception PC is off, so every phone can see
@@ -2294,6 +2295,7 @@ function rowHtml(r, day){
          could be registered, and nobody walks into one. */
       + '<div class="ka-name">' + escapeHtml(r.name) + (as ? ' <span>' + escapeHtml(as) + '</span>' : '')
         + (!r.rough && isNewToday(r.patientId) ? '<span class="ka-new">NEW</span>' : '')
+        + (r.online ? '<span class="ka-online">Booked online</span>' : '')   // 5.39 (owner 7 Dec: "yes tabs on the phone too")
         + ((r.status === 'done' || r.status === 'came') ? '<span class="ka-came" title="Came in">\u2713</span>' : '')
       + '</div>'
       + '<div class="ka-meta">' + meta + '</div>'
@@ -9193,7 +9195,7 @@ async function loadPrescriptions(){
    deleted when the relay refuses this phone's key, and day books older than
    60 days are pruned at each opening; "Link old X-rays" on an old relay says
    "needs relay r4.28"; tidied. */
-const ADMIN_VERSION = '5.38';   // 5.38 (17 Nov 2026, owner: "the notification sent on admin phone. can it be stored"): the bell lists this phone's notifications, 90 days, behind the PIN; 5.37 (10 Nov 2026, owner: "do the phone update"): the Calls tab's HubSpot Lead Status as a dot and plain text like Nexus (Converted quieter); an outgoing call not answered says so; 5.36 (10 Nov 2026, owner: "Calls tab on the phone. Opens slow. Plays slow"): the last calls list shown at once while the new one comes; the player warmed when the tab opens; the last 20 recordings played kept on the phone, replays at once; 5.35 (9 Nov 2026, owner): a missed call silenced in Nexus is not red here ("missed · silenced"); 5.34 (9 Nov 2026, owner: "yes match"): the Calls tab shows HubSpot as Nexus does - a green Lead Status, a red Not in HubSpot; 5.33 (9 Nov 2026, owner): a Calls tab, locked or not - the reception phone's last 7 days (in / out / missed, name, number, Play; Spam and Wrong number greyed; the clinic's own numbers grey, admin key only), from Nexus through relay r4.60, the recording from the Drive copy (plays with the server off); 5.32 (9 Nov 2026): number only - Echo Files changed, one number for all; 5.31 (8 Nov 2026, audit L5): the screen text says "server", not "reception PC" (owner's rule); nothing else. 5.30 (5 Nov 2026, owner): "+ Mark" beside the day's title adds a one-off mark, tapping a mark removes it (relay r4.56). 5.27 (2 Nov 2026, audit): the Move sheet marks booked and closed times; the calendar shows today's booking changes from phones (relay r4.52); intraoral small pictures from Drive away from the clinic; says "server". 5.26 (2 Nov 2026): a phone-moved booking can be moved back (undo) or changed again after its first day; UI says "server". 5.25 (1 Nov 2026): Move or cancel a booking from the phone (relay r4.50)
+const ADMIN_VERSION = '5.39';   // 5.39 (7 Dec 2026, owner: "yes tabs on the phone too"): an online booking's rough slot carries a small gold BOOKED ONLINE tab; 5.38 (17 Nov 2026, owner: "the notification sent on admin phone. can it be stored"): the bell lists this phone's notifications, 90 days, behind the PIN; 5.37 (10 Nov 2026, owner: "do the phone update"): the Calls tab's HubSpot Lead Status as a dot and plain text like Nexus (Converted quieter); an outgoing call not answered says so; 5.36 (10 Nov 2026, owner: "Calls tab on the phone. Opens slow. Plays slow"): the last calls list shown at once while the new one comes; the player warmed when the tab opens; the last 20 recordings played kept on the phone, replays at once; 5.35 (9 Nov 2026, owner): a missed call silenced in Nexus is not red here ("missed · silenced"); 5.34 (9 Nov 2026, owner: "yes match"): the Calls tab shows HubSpot as Nexus does - a green Lead Status, a red Not in HubSpot; 5.33 (9 Nov 2026, owner): a Calls tab, locked or not - the reception phone's last 7 days (in / out / missed, name, number, Play; Spam and Wrong number greyed; the clinic's own numbers grey, admin key only), from Nexus through relay r4.60, the recording from the Drive copy (plays with the server off); 5.32 (9 Nov 2026): number only - Echo Files changed, one number for all; 5.31 (8 Nov 2026, audit L5): the screen text says "server", not "reception PC" (owner's rule); nothing else. 5.30 (5 Nov 2026, owner): "+ Mark" beside the day's title adds a one-off mark, tapping a mark removes it (relay r4.56). 5.27 (2 Nov 2026, audit): the Move sheet marks booked and closed times; the calendar shows today's booking changes from phones (relay r4.52); intraoral small pictures from Drive away from the clinic; says "server". 5.26 (2 Nov 2026): a phone-moved booking can be moved back (undo) or changed again after its first day; UI says "server". 5.25 (1 Nov 2026): Move or cancel a booking from the phone (relay r4.50)
 let currentTab = 'calendar';
 let openRx = null;
 /* Which patient, if any, has had their older prescriptions unfolded. */
